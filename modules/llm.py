@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "google/gemini-2.5-flash"
+DEFAULT_MODEL = "google/gemini-3.8-flash"
 RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504}
 
 _langfuse = None  # False once we know tracing is off

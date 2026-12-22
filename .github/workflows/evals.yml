@@ -9,7 +9,7 @@ on:
       model:
         description: OpenRouter model ID to score
         required: false
-        default: google/gemini-2.5-flash
+        default: google/gemini-3.8-flash
   schedule:
     # Weekly, so model drift on a pinned model ID is caught without waiting for a push
     - cron: "0 6 * * 1"
@@ -54,7 +54,7 @@ jobs:
           fi
           python -m evals.runner \
             --suite all \
-            --model "${{ github.event.inputs.model || 'google/gemini-2.5-flash' }}" \
+            --model "${{ github.event.inputs.model || 'google/gemini-3.8-flash' }}" \
             --results-dir evals/results \
             --check | tee eval-report.md
       - name: Publish the scores to the job summary

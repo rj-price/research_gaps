@@ -1,11 +1,17 @@
 # Academic Research Gap Identifier
 
+> **Status: the weekly literature watcher is retired (22 December 2026).** Its digests were going
+> unread, so the Monday cron job was commented out rather than repaired. The code still works: run
+> `watch.py` by hand, or re-enable the line in `crontab -e`. The on-demand gap analysis
+> (`main.py`) is unaffected. Note that the fetch window in `state.db` is still held at
+> 29 November 2026, so the next run will cover everything since then in one go.
+
 A powerful, asynchronous Python tool that uses the OpenRouter API to analyse collections of academic papers (PDFs). It extracts structured summaries from each paper, caches them locally, and then runs them through a pure-Python multi-agent synthesis pipeline to identify systemic research gaps and propose novel follow-up studies.
 
 ## Features
 
 -   **Automated Summarisation:** Extracts core research questions, methodologies, key findings, and explicit limitations from each PDF into a structured format.
--   **Any Model, One Key:** Routed through OpenRouter, so the model is a config string — swap `google/gemini-2.5-flash` for an Anthropic, OpenAI or open-weights model without touching the code. Strict JSON-schema structured output is enforced on every call, and `require_parameters` stops OpenRouter falling back to a provider that would ignore the schema.
+-   **Any Model, One Key:** Routed through OpenRouter, so the model is a config string — swap `google/gemini-3.8-flash` for an Anthropic, OpenAI or open-weights model without touching the code. Strict JSON-schema structured output is enforced on every call, and `require_parameters` stops OpenRouter falling back to a provider that would ignore the schema.
 -   **Intelligent SQLite Caching:** Calculates the SHA-256 hash of your PDFs. If a file has been processed before, its summary is instantly loaded from a local `research_cache.db` database, saving significant time and API costs.
 -   **Multi-Agent Synthesis Pipeline:** Replaces generic summarisation with a rigorous 3-step analytical workflow:
     1.  **Synthesiser Agent:** Builds a cohesive narrative and identifies dominant methodologies across all papers.
@@ -94,7 +100,7 @@ python main.py path/to/pdf_folder --subject "Your Review Subject"
 *   `folder`: **(Required)** Path to the directory containing the `.pdf` files you want to analyse.
 *   `--subject`: *(Optional)* The general topic of the papers. Providing this helps the multi-agent pipeline stay focused during synthesis. Defaults to "the provided topics".
 *   `--output`: *(Optional)* The filename for the final generated Markdown report. Defaults to `research_gap_report.md`.
-*   `--model`: *(Optional)* Any [OpenRouter model ID](https://openrouter.ai/models). Defaults to `google/gemini-2.5-flash`.
+*   `--model`: *(Optional)* Any [OpenRouter model ID](https://openrouter.ai/models). Defaults to `google/gemini-3.8-flash`.
 *   `--rate-limit`: *(Optional)* Maximum number of requests allowed per minute to comply with your API tier limits. Defaults to `5`.
 *   `--concurrent-requests`: *(Optional)* Maximum number of concurrent active requests. Adjust based on your system and network limits. Defaults to `5`.
 
@@ -345,7 +351,9 @@ RUN_LLM_EVALS=1 pytest evals/test_suites.py -v
 
 ### Baseline
 
-Measured on `google/gemini-2.5-flash`, judged by `openai/gpt-5.6-terra`, September 2026:
+Measured on `google/gemini-2.5-flash`, judged by `openai/gpt-5.6-terra`, September 2026. That model
+was withdrawn from OpenRouter in December 2026 and the default is now
+`google/gemini-3.8-flash`, so these figures describe the old default and have not been re-measured:
 
 | Suite | Result |
 | --- | --- |

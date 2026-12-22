@@ -1,7 +1,7 @@
 """Runs the eval suites and scores them against the regression thresholds.
 
     python -m evals.runner --suite all
-    python -m evals.runner --suite relevance --model google/gemini-2.5-flash
+    python -m evals.runner --suite relevance --model google/gemini-3.8-flash
     python -m evals.runner --suite all --check      # exit 1 on any threshold breach
 
 Every run writes a JSON record to `evals/results/`, so two models — or the same model
